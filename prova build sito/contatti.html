@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti - Ursillo Service</title>
+    <style>
+        /* ==========================================================================
+           1. RESET E STILE GENERALE (Dalla tua bozza)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333333;
+        }
+
+        /* ==========================================================================
+           2. RETTANGOLO SUPERIORE E MENU (Uguali alla Home)
+           ========================================================================== */
+        #testata-superiore {
+            background-color: #25282a; /* Antracite opaco */
+            width: 100%;
+            padding: 30px 20px;
+            position: relative;
+            text-align: center;
+            border-bottom: 3px solid #a8232a; /* Linea di dettaglio rosso */
+        }
+
+        .logo-container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .auto-silhouette {
+            width: 220px;
+            height: auto;
+            margin: 0 auto 5px auto;
+            display: block;
+        }
+
+        .logo-testo-top {
+            color: #b0b5b9;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .logo-titolo-main {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 3px 0;
+        }
+
+        .logo-testo-bottom {
+            color: #b0b5b9;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        #menu-laterale {
+            background-color: #1e2022;
+            padding: 15px;
+        }
+
+        #menu-laterale ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        #menu-laterale a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        #menu-laterale a:hover {
+            color: #a8232a;
+        }
+
+        /* ==========================================================================
+           3. CORPO DELLA PAGINA (Struttura a Griglia senza spazi vuoti)
+           ========================================================================== */
+        #corpo-pagina {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Due colonne affiancate perfette */
+            gap: 30px;
+        }
+
+        .scheda-contenuto {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Distribuzione uniforme degli elementi interni */
+        }
+
+        .scheda-sinistra {
+            border-left: 4px solid #25282a; /* Linea scura prototipo */
+        }
+
+        .scheda-destra {
+            border-left: 4px solid #a8232a; /* Linea rossa prototipo */
+        }
+
+        /* Scritte e Titoli interni */
+        .scheda-contenuto h1, .scheda-contenuto h2 {
+            color: #25282a;
+            text-transform: uppercase;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #f4f6f8;
+            padding-bottom: 8px;
+            margin-bottom: 5px;
+        }
+
+        .scheda-contenuto p.descrizione {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555555;
+        }
+
+        /* Sezioni interne per compattare i dati */
+        .sezione-interna {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .blocco-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .blocco-info .etichetta {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #a8232a;
+        }
+
+        .blocco-info .valore {
+            font-size: 15px;
+            font-weight: 600;
+            color: #25282a;
+        }
+
+        /* Pulsanti d'azione rapidi per i contatti */
+        .griglia-pulsanti-rapidi {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .btn-rapido {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px 5px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            color: #ffffff;
+            transition: background-color 0.2s;
+        }
+
+        .btn-chiama { background-color: #25282a; }
+        .btn-chiama:hover { background-color: #404447; }
+
+        .btn-whatsapp { background-color: #25D366; }
+        .btn-whatsapp:hover { background-color: #1ebd58; }
+
+        .btn-email { background-color: #a8232a; }
+        .btn-email:hover { background-color: #861c21; }
+
+        /* Tabella degli orari compatta e ordinata */
+        .tabella-orari {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+
+        .tabella-orari tr {
+            border-bottom: 1px solid #e2e5e8;
+        }
+
+        .tabella-orari tr:last-child {
+            border-bottom: none;
+        }
+
+        .tabella-orari td {
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .tabella-orari .giorno {
+            font-weight: 600;
+            color: #25282a;
+        }
+
+        .tabella-orari .orario {
+            text-align: right;
+            font-weight: 600;
+            color: #555555;
+        }
+
+        .tabella-orari .chiuso {
+            color: #a8232a;
+        }
+
+        /* ==========================================================================
+           4. STILE DEL FORM DI CONTATTO (Colonna Destra)
+           ========================================================================== */
+        .form-contatti {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .gruppo-form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .gruppo-form label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #25282a;
+        }
+
+        .gruppo-form input, .gruppo-form textarea {
+            padding: 12px;
+            font-size: 14px;
+            border: 1px solid #e2e5e8;
+            border-radius: 4px;
+            background-color: #f4f6f8;
+            color: #333333;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .gruppo-form input:focus, .gruppo-form textarea:focus {
+            outline: none;
+            border-color: #a8232a;
+            background-color: #ffffff;
+        }
+
+        .btn-invia {
+            background-color: #a8232a;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn-invia:hover {
+            background-color: #861c21;
+        }
+
+        /* Box della Mappa fittizia (Riempitivo e coordinato) */
+        .contenitore-mappa {
+            width: 100%;
+            height: 200px;
+            background-color: #e2e5e8;
+            border-radius: 4px;
+            border: 1px solid #cbd0d4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            margin-top: 5px;
+        }
+
+        .mappa-icona {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .mappa-testo {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555555;
+        }
+
+        /* ==========================================================================
+           5. RESPONSIVE (Adattamento per schermi piccoli)
+           ========================================================================== */
+        @media (max-width: 850px) {
+            #corpo-pagina {
+                grid-template-columns: 1fr;
+            }
+            .griglia-pulsanti-rapidi {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="testata-superiore">
+        <div class="logo-container">
+            <svg class="auto-silhouette" viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 90 145 C 80 135, 75 110, 80 85 L 98 84 C 110 84, 125 80, 140 76 C 175 66, 210 52, 255 52 C 305 52, 350 64, 385 84 C 400 92, 420 95, 440 95 C 475 95, 515 105, 545 138" 
+                      fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 145 92 C 180 92, 215 92, 245 93" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                <path d="M 275 94 C 290 94, 305 91, 320 87" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <div class="logo-testo-top">SPECIALIZED GRUPPO VOL.</div>
+            <div class="logo-titolo-main">URSILLO SERVICE S.A.S.</div>
+            <div class="logo-testo-bottom">di Enrico Ursillo</div>
+        </div>
+    </header>
+
+    <nav id="menu-laterale">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="prenotazioni.html">Prenota Intervento</a></li>
+            <li><a href="contatti.html">Contattaci</a></li>
+        </ul>
+    </nav>
+
+    <main id="corpo-pagina">
+        
+        <section class="scheda-contenuto scheda-sinistra">
+            <div>
+                <h1>I Nostri Riferimenti</h1>
+                <p class="descrizione" style="margin-top: 10px;">Hai bisogno di informazioni o vuoi ricevere supporto immediato? Trovi qui tutti i recapiti ufficiali dell'officina Ursillo Service - Bosch Car Service. Siamo a tua completa disposizione.</p>
+            </div>
+
+            <div class="sezione-interna">
+                <div class="blocco-info">
+                    <span class="etichetta">Sede Legale e Operativa</span>
+                    <span class="valore">Via Tifata, 10, 81022 Casagiove (CE)</span>
+                </div>
+                <div class="blocco-info">
+                    <span class="etichetta">Contatto Telefonico Fisso</span>
+                    <span class="valore">0823 607198</span>
+                </div>
+                <div class="blocco-info">
+                    <span class="etichetta">Indirizzo Email Ufficiale</span>
+                    <span class="valore">info@ursilloservice.it</span>
+                </div>
+            </div>
+
+            <div class="sezione-interna">
+                <h2>Azioni Rapide</h2>
+                <div class="griglia-pulsanti-rapidi">
+                    <a href="tel:0823607198" class="btn-rapido btn-chiama">Chiama Ora</a>
+                    <a href="https://wa.me/390823607198" target="_blank" class="btn-rapido btn-whatsapp">WhatsApp</a>
+                    <a href="mailto:info@ursilloservice.it" class="btn-rapido btn-email">Invia Email</a>
+                </div>
+            </div>
+
+            <div class="sezione-interna">
+                <h2>Orari di Apertura</h2>
+                <table class="tabella-orari">
+                    <tr>
+                        <td class="giorno">Lunedì</td>
+                        <td class="orario">08:00 - 13:00 | 15:00 - 19:00</td>
+                    </tr>
+                    <tr>
+                        <td class="giorno">Martedì</td>
+                        <td class="orario">08:00 - 13:00 | 15:00 - 19:00</td>
+                    </tr>
+                    <tr>
+                        <td class="giorno">Mercoledì</td>
+                        <td class="orario">08:00 - 13:00 | 15:00 - 19:00</td>
+                    </tr>
+                    <tr>
+                        <td class="giorno">Giovedì</td>
+                        <td class="orario">08:00 - 13:00 | 15:00 - 19:00</td>
+                    </tr>
+                    <tr>
+                        <td class="giorno">Venerdì</td>
+                        <td class="orario">08:00 - 13:00 | 15:00 - 19:00</td>
+                    </tr>
+                    <tr>
+                        <td class="giorno">Domenica</td>
+                        <td class="orario chiuso">Chiuso</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="scheda-contenuto scheda-destra">
+            <div>
+                <h2>Invia un Messaggio Online</h2>
+                <p class="descrizione" style="margin-top: 10px;">Compila il modulo sottostante per richiedere preventivi personalizzati o informazioni generiche. Un nostro addetto ti risponderà nel minor tempo possibile.</p>
+            </div>
+
+            <form action="#" method="POST" class="form-contatti">
+                <div class="gruppo-form">
+                    <label for="nome-completo">Nome e Cognome</label>
+                    <input type="text" id="nome-completo" name="nome-completo" placeholder="Inserisci il tuo nome completo" required>
+                </div>
+
+                <div class="gruppo-form">
+                    <label for="email-contatto">Indirizzo Email</label>
+                    <input type="email" id="email-contatto" name="email-contatto" placeholder="Es. nome@esempio.com" required>
+                </div>
+
+                <div class="gruppo-form">
+                    <label for="telefono-contatto">Numero di Telefono (Facoltativo)</label>
+                    <input type="tel" id="telefono-contatto" name="telefono-contatto" placeholder="Es. 3331234567">
+                </div>
+
+                <div class="gruppo-form">
+                    <label for="messaggio">Messaggio o Richiesta</label>
+                    <textarea id="messaggio" name="messaggio" rows="4" placeholder="Scrivi qui la tua richiesta dettagliata..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-invia">Invia Richiesta</button>
+            </form>
+
+            <div class="sezione-interna" style="margin-top: auto;">
+                <h2>Dove Siamo</h2>
+                <div class="contenitore-mappa">
+                    <span class="mappa-icona">📍</span>
+                    <span class="mappa-testo">Ursillo Service - Bosch Car Service<br>Via Tifata, 10 - Casagiove (CE)</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

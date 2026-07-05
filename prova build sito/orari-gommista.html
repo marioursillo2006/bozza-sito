@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ursillo Service - Prenotazione Tagliando</title>
+    
+    <style>
+        /* ==========================================================================
+           STILE GENERALE E STRUTTURA EREDITATA (Mantenimento Font e Impostazioni)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333333;
+        }
+
+        /* RETTANGOLO SUPERIORE (Testata congelata) */
+        #testata-superiore {
+            background-color: #25282a;
+            width: 100%;
+            padding: 30px 20px;
+            position: relative;
+            text-align: center;
+            border-bottom: 3px solid #a8232a;
+        }
+
+        .logo-container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .auto-silhouette {
+            width: 220px;
+            height: auto;
+            margin: 0 auto 5px auto;
+            display: block;
+        }
+
+        .logo-testo-top {
+            color: #b0b5b9;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .logo-titolo-main {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 3px 0;
+        }
+
+        .logo-testo-bottom {
+            color: #b0b5b9;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* IL MENU LATERALE (Congelato) */
+        #menu-laterale {
+            background-color: #1e2022;
+            padding: 15px;
+        }
+
+        #menu-laterale ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        #menu-laterale a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        #menu-laterale a:hover {
+            color: #a8232a;
+        }
+
+        /* ==========================================================================
+           STILE SPECIFICO PER LA PAGINA DEI CALENDARI E FORM
+           ========================================================================== */
+        #corpo-pagina-orari {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Intestazione della pagina (Scritta accattivante) */
+        .intestazione-reparto {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid #a8232a;
+        }
+
+        .intestazione-reparto h1 {
+            color: #25282a;
+            text-transform: uppercase;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .intestazione-reparto p {
+            color: #555555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* LA STRUTTURA DELLA TABELLA (Griglia ottimizzata a 5 colonne per 5 giorni) */
+        .contenitore-tabella {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .griglia-orari {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 colonne perfette */
+            gap: 15px;
+        }
+
+        .titolo-giorno {
+            background-color: #25282a;
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 5px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .lista-ore {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* I pulsanti delle ore selezionabili */
+        .slot-ora {
+            background-color: #f4f6f8;
+            color: #25282a;
+            border: 1px solid #e2e5e8;
+            padding: 12px 5px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        /* Effetto visivo al passaggio del mouse */
+        .slot-ora:hover {
+            background-color: #a8232a;
+            color: #ffffff;
+            border-color: #a8232a;
+        }
+
+        /* FORM DI INSERIMENTO DATI PERSONALI SOTTO LA TABELLA */
+        .contenitore-form {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        .contenitore-form h2 {
+            color: #25282a;
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #f4f6f8;
+            padding-bottom: 10px;
+        }
+
+        #form-prenotazione-tagliando {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gruppo-input {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gruppo-input label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #25282a;
+        }
+
+        .gruppo-input input {
+            padding: 12px 15px;
+            font-size: 15px;
+            border: 1px solid #e2e5e8;
+            border-radius: 4px;
+            background-color: #f4f6f8;
+            color: #333333;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .gruppo-input input:focus {
+            outline: none;
+            border-color: #a8232a;
+            background-color: #ffffff;
+        }
+
+        /* IL GRANDE TASTO ROSSO DI CONFERMA FINALE */
+        .btn-conferma {
+            background-color: #a8232a;
+            color: #ffffff;
+            border: none;
+            padding: 15px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-conferma:hover {
+            background-color: #861c21;
+        }
+
+        /* RESPONSIVE PER SMARTPHONE */
+        @media (max-width: 850px) {
+            .griglia-orari {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .griglia-orari {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="testata-superiore">
+        <div class="logo-container">
+            <svg class="auto-silhouette" viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 90 145 C 80 135, 75 110, 80 85 L 98 84 C 110 84, 125 80, 140 76 C 175 66, 210 52, 255 52 C 305 52, 350 64, 385 84 C 400 92, 420 95, 440 95 C 475 95, 515 105, 545 138" 
+                      fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 145 92 C 180 92, 215 92, 245 93" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                <path d="M 275 94 C 290 94, 305 91, 320 87" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <div class="logo-testo-top">SPECIALIZED GRUPPO VOL.</div>
+            <div class="logo-titolo-main">URSILLO SERVICE S.A.S.</div>
+            <div class="logo-testo-bottom">di Enrico Ursillo</div>
+        </div>
+    </header>
+
+    <nav id="menu-laterale">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="prenotazioni.html">Prenota Intervento</a></li>
+            <li><a href="contatti.html">Contattaci</a></li>
+        </ul>
+    </nav>
+
+    <main id="corpo-pagina-orari">
+        
+        <div class="intestazione-reparto">
+            <h1>Prenota qui la tua prestazione gommista</h1>
+            <p>Seleziona il giorno e l'orario più comodo per te, compila i dati sottostanti e blocca il tuo appuntamento in officina.</p>
+        </div>
+
+        <section class="contenitore-tabella">
+            <div class="griglia-orari">
+                
+                <div class="colonna-giorno">
+                    <div class="titolo-giorno">Lunedì</div>
+                    <div class="lista-ore">
+                        <button type="button" class="slot-ora">09:00</button>
+                        <button type="button" class="slot-ora">10:00</button>
+                        <button type="button" class="slot-ora">11:00</button>
+                        <button type="button" class="slot-ora">12:00</button>
+                        <button type="button" class="slot-ora">15:00</button>
+                        <button type="button" class="slot-ora">16:00</button>
+                        <button type="button" class="slot-ora">17:00</button>
+                        <button type="button" class="slot-ora">18:00</button>
+                    </div>
+                </div>
+
+                <div class="colonna-giorno">
+                    <div class="titolo-giorno">Martedì</div>
+                    <div class="lista-ore">
+                        <button type="button" class="slot-ora">09:00</button>
+                        <button type="button" class="slot-ora">10:00</button>
+                        <button type="button" class="slot-ora">11:00</button>
+                        <button type="button" class="slot-ora">12:00</button>
+                        <button type="button" class="slot-ora">15:00</button>
+                        <button type="button" class="slot-ora">16:00</button>
+                        <button type="button" class="slot-ora">17:00</button>
+                        <button type="button" class="slot-ora">18:00</button>
+                    </div>
+                </div>
+
+                <div class="colonna-giorno">
+                    <div class="titolo-giorno">Mercoledì</div>
+                    <div class="lista-ore">
+                        <button type="button" class="slot-ora">09:00</button>
+                        <button type="button" class="slot-ora">10:00</button>
+                        <button type="button" class="slot-ora">11:00</button>
+                        <button type="button" class="slot-ora">12:00</button>
+                        <button type="button" class="slot-ora">15:00</button>
+                        <button type="button" class="slot-ora">16:00</button>
+                        <button type="button" class="slot-ora">17:00</button>
+                        <button type="button" class="slot-ora">18:00</button>
+                    </div>
+                </div>
+
+                <div class="colonna-giorno">
+                    <div class="titolo-giorno">Giovedì</div>
+                    <div class="lista-ore">
+                        <button type="button" class="slot-ora">09:00</button>
+                        <button type="button" class="slot-ora">10:00</button>
+                        <button type="button" class="slot-ora">11:00</button>
+                        <button type="button" class="slot-ora">12:00</button>
+                        <button type="button" class="slot-ora">15:00</button>
+                        <button type="button" class="slot-ora">16:00</button>
+                        <button type="button" class="slot-ora">17:00</button>
+                        <button type="button" class="slot-ora">18:00</button>
+                    </div>
+                </div>
+
+                <div class="colonna-giorno">
+                    <div class="titolo-giorno">Venerdì</div>
+                    <div class="lista-ore">
+                        <button type="button" class="slot-ora">09:00</button>
+                        <button type="button" class="slot-ora">10:00</button>
+                        <button type="button" class="slot-ora">11:00</button>
+                        <button type="button" class="slot-ora">12:00</button>
+                        <button type="button" class="slot-ora">15:00</button>
+                        <button type="button" class="slot-ora">16:00</button>
+                        <button type="button" class="slot-ora">17:00</button>
+                        <button type="button" class="slot-ora">18:00</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="contenitore-form">
+            <h2>Inserisci i tuoi dati per la prenotazione</h2>
+            <form action="#" method="POST" id="form-prenotazione-tagliando">
+                
+                <div class="gruppo-input">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" placeholder="Es. Enrico" required>
+                </div>
+
+                <div class="gruppo-input">
+                    <label for="cognome">Cognome</label>
+                    <input type="text" id="cognome" name="cognome" placeholder="Es. Ursillo" required>
+                </div>
+
+                <div class="gruppo-input">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Es. Enrico.Ursillo@email.com" required>
+                </div>
+
+                <div class="gruppo-input">
+                    <label for="telefono">Numero di Telefono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Es. 1231231123" required>
+                </div>
+
+                <button type="submit" class="btn-conferma">Conferma Prenotazione</button>
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

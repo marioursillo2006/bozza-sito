@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenota la tua prestazione - Ursillo Service</title>
+    <style>
+        /* --- RESET DELLE IMPOSTAZIONI DI BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- LO SFONDO DEL SITO --- */
+        body {
+            background-color: #f4f6f8;
+            color: #333333;
+        }
+
+        /* --- RETTANGOLO SUPERIORE (HEADER UGUALE ALLA HOME) --- */
+        #testata-superiore {
+            background-color: #25282a; /* Antracite opaco, moderno e solido */
+            width: 100%;
+            padding: 30px 20px;
+            position: relative;
+            text-align: center;
+            border-bottom: 3px solid #a8232a; /* Sottile linea di dettaglio rosso elegante */
+        }
+
+        /* STRUTTURA DEL LOGO CENTRATO */
+        .logo-container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* La silhouette dell'auto che si allunga al centro */
+        .auto-silhouette {
+            width: 220px;
+            height: auto;
+            margin: 0 auto 5px auto;
+            display: block;
+        }
+
+        /* I testi del logo speculari alla foto dell'insegna */
+        .logo-testo-top {
+            color: #b0b5b9; /* Grigio chiaro secondario */
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .logo-titolo-main {
+            color: #ffffff; /* Bianco puro che salta all'occhio */
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 3px 0;
+        }
+
+        .logo-testo-bottom {
+            color: #b0b5b9;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* --- NAVIGAZIONE SUPERIORE (MENU UGUALE ALLA HOME) --- */
+        #menu-laterale {
+            background-color: #1e2022;
+            padding: 15px;
+        }
+
+        #menu-laterale ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 0;
+        }
+
+        #menu-laterale a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        #menu-laterale a:hover {
+            color: #a8232a;
+        }
+
+        /* --- CORPO DELLA PAGINA (DESCRIZIONE PRINCIPALE IN AREA BIANCA) --- */
+        #corpo-pagina-prenotazioni {
+            max-width: 1200px;
+            margin: 40px auto 10px auto;
+            padding: 0 20px;
+        }
+
+        .scheda-descrizione {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid #a8232a; /* Linea rossa di dettaglio */
+        }
+
+        .scheda-descrizione h1 {
+            color: #25282a;
+            text-transform: uppercase;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .scheda-descrizione p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555555;
+        }
+
+        /* --- AREA REPARTI SOTTOSTANTE (INTATTA) --- */
+        #sezione-reparti {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px 50px 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colonne perfette affiancate */
+            gap: 30px;
+        }
+
+        /* Il singolo rettangolo scuro proporzionato */
+        .rettangolo-reparto {
+            background-color: #25282a; /* Coordinato con l'antracite della testata */
+            border: 2px solid #a8232a; /* Bordo rosso elegante */
+            border-radius: 6px; /* Smussatura coordinata con le schede della Home */
+            padding: 35px 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 380px; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .rettangolo-reparto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(168, 35, 42, 0.2);
+        }
+
+        .rettangolo-reparto h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .rettangolo-reparto p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b0b5b9;
+            margin-bottom: 25px;
+            flex-grow: 1; /* Allinea il bottone sul fondo */
+        }
+
+        /* RESPONSIVE PER SMARTPHONE */
+        @media (max-width: 900px) {
+            #sezione-reparti {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="testata-superiore">
+        <div class="logo-container">
+            <svg class="auto-silhouette" viewBox="0 0 600 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 90 145 C 80 135, 75 110, 80 85 L 98 84 C 110 84, 125 80, 140 76 C 175 66, 210 52, 255 52 C 305 52, 350 64, 385 84 C 400 92, 420 95, 440 95 C 475 95, 515 105, 545 138" 
+                      fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 145 92 C 180 92, 215 92, 245 93" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                <path d="M 275 94 C 290 94, 305 91, 320 87" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <div class="logo-testo-top">SPECIALIZED GRUPPO VOL.</div>
+            <div class="logo-titolo-main">URSILLO SERVICE S.A.S.</div>
+            <div class="logo-testo-bottom">di Enrico Ursillo</div>
+        </div>
+    </header>
+
+    <nav id="menu-laterale">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="prenotazioni.html">Prenota Intervento</a></li>
+            <li><a href="contatti.html">Contattaci</a></li>
+        </ul>
+    </nav>
+
+    <main id="corpo-pagina-prenotazioni">
+        <section class="scheda-descrizione">
+            <h1>Prenota la tua prestazione</h1>
+            <p>In questa area puoi prenotare la tua prestazione scegliendo tra i nostri tre reparti dedicati. Il sistema ti guiderà passo dopo passo per comunicarci il tuo problema e trovare la fascia oraria migliore senza perdite di tempo al telefono.</p>
+        </section>
+    </main>
+
+    <section id="sezione-reparti">
+        
+        <div class="rettangolo-reparto" id="reparto-meccanica">
+            <h3>Meccanica</h3>
+            <p>Diagnosi computerizzate e riparazioni di precisione su motori, freni e trasmissioni. Il nostro personale altamente qualificato utilizza solo ricambi certificati per garantire la massima sicurezza su strada.</p>
+            <a href="orari-meccanica.html" style="display: block; background-color: #a8232a; color: #ffffff; text-decoration: none; padding: 12px 25px; font-size: 14px; font-weight: 600; text-transform: uppercase; border-radius: 4px; width: 100%; text-align: center;">Prenota ora</a>
+        </div>
+
+        <div class="rettangolo-reparto" id="reparto-tagliandi">
+            <h3>Tagliandi</h3>
+            <p>Manutenzione ordinaria periodica e azzeramento spie per mantenere l'efficienza della tua vettura. Controlli accurati eseguiti da tecnici esperti per prevenire guasti e preservare il valore dell'auto.</p>
+            <a href="orari-tagliandi.html" style="display: block; background-color: #a8232a; color: #ffffff; text-decoration: none; padding: 12px 25px; font-size: 14px; font-weight: 600; text-transform: uppercase; border-radius: 4px; width: 100%; text-align: center;">Prenota ora</a>
+        </div>
+
+        <div class="rettangolo-reparto" id="reparto-gommista">
+            <h3>Gommista</h3>
+            <p>Cambio pneumatici stagionale, assetto ruote computerizzato, equilibratura e convergenza. Attrezzature di ultima generazione e specialisti dedicati per assicurarti stabilità e aderenza in ogni condizione meteo.</p>
+            <a href="orari-gommista.html" style="display: block; background-color: #a8232a; color: #ffffff; text-decoration: none; padding: 12px 25px; font-size: 14px; font-weight: 600; text-transform: uppercase; border-radius: 4px; width: 100%; text-align: center;">Prenota ora</a>
+        </div>
+
+    </section>
+
+</body>
+</html>

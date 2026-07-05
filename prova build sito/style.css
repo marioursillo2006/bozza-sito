@@ -1,0 +1,138 @@
+/* RESET DELLE IMPOSTAZIONI DI BASE (Logica pulita per azzerare i margini del browser) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* LO SFONDO DEL SITO: Un grigio chiarissimo e neutrale, rilassante */
+body {
+    background-color: #f4f6f8;
+    color: #333333;
+}
+
+/* RETTANGOLO SUPERIORE (La testata con il logo che occupa lo spazio) */
+#testata-superiore {
+    background-color: #25282a; /* Antracite opaco, moderno e solido */
+    width: 100%;
+    padding: 30px 20px;
+    position: relative;
+    text-align: center;
+    border-bottom: 3px solid #a8232a; /* Sottile linea di dettaglio rosso elegante */
+}
+
+/* STRUTTURA DEL LOGO CENTRATO */
+.logo-container {
+    max-width: 500px;
+    margin: 0 auto;
+    display: block;
+}
+
+/* La silhouette dell'auto che si allunga al centro */
+.auto-silhouette {
+    width: 220px;
+    height: auto;
+    margin: 0 auto 5px auto;
+    display: block;
+}
+
+/* I testi del logo speculari alla foto dell'insegna */
+.logo-testo-top {
+    color: #b0b5b9; /* Grigio chiaro secondario */
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.logo-titolo-main {
+    color: #ffffff; /* Bianco puro che salta all'occhio */
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 3px 0;
+}
+
+.logo-testo-bottom {
+    color: #b0b5b9;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* IL MENU LATERALE (Per ora lo teniamo fermo a sinistra, poi lo nasconderemo) */
+#menu-laterale {
+    background-color: #1e2022;
+    padding: 15px;
+}
+
+#menu-laterale ul {
+    list-style: none;
+    display: flex; /* Mette le voci di menu una fianco all'altra per la bozza */
+    justify-content: center;
+    gap: 20px;
+}
+
+#menu-laterale a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+#menu-laterale a:hover {
+    color: #a8232a;
+}
+
+/* IL CORPO DELLA PAGINA (I CONTENUTI) - TRASFORMATO IN GRIGLIA SPAZIOSA */
+#corpo-pagina {
+    max-width: 1200px; /* Allargato per occupare meglio i lati dello schermo */
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide lo spazio in due colonne affiancate */
+    gap: 30px; /* Distanza tra le due colonne */
+}
+
+/* Le schede dei contenuti bianche e pulite */
+.scheda-contenuto {
+    background-color: #ffffff;
+    padding: 35px; /* Spazio interno generoso per dare respiro al testo */
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Dettaglio estetico: linea antracite a sinistra della scheda sinistra */
+.scheda-sinistra {
+    border-left: 4px solid #25282a;
+}
+
+/* Dettaglio estetico: linea rossa Ursillo a sinistra della scheda destra */
+.scheda-destra {
+    border-left: 4px solid #a8232a;
+}
+
+.scheda-contenuto h1, .scheda-contenuto h2 {
+    color: #25282a;
+    margin-bottom: 18px;
+    text-transform: uppercase; /* Titoli in maiuscolo, decisi e professionali */
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+
+.scheda-contenuto p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555555;
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE: Se lo schermo è piccolo (es. smartphone), le colonne vanno una sotto l'altra */
+@media (max-width: 800px) {
+    #corpo-pagina {
+        grid-template-columns: 1fr;
+    }
+}
